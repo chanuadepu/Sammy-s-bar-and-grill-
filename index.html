@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sammy's Bar & Grill | Huntley, IL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --burgundy: #5C1A1A;
+    --burgundy-dark: #3A0E0E;
+    --burgundy-mid: #7A2828;
+    --gold: #C8913A;
+    --gold-light: #E8B96A;
+    --cream: #F9F4EC;
+    --cream-dark: #EDE5D8;
+    --charcoal: #2A2420;
+    --text-muted: #6B5A4E;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: rgba(58,14,14,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200,145,58,0.3);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--cream-dark);
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--burgundy-dark) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; color: var(--burgundy-dark) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--burgundy-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(200,145,58,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(122,40,40,0.4) 0%, transparent 50%);
+  }
+
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 6.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 0.95;
+    margin-bottom: 0.25em;
+  }
+
+  .hero-title span {
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: rgba(249,244,236,0.7);
+    margin-bottom: 2rem;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    background: rgba(200,145,58,0.15);
+    border: 1px solid rgba(200,145,58,0.35);
+    color: var(--gold-light);
+    padding: 0.4rem 1rem;
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(249,244,236,0.4);
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--gold-light);
+    color: var(--gold-light);
+    background: rgba(200,145,58,0.08);
+  }
+
+  .hero-rating {
+    margin-top: 3rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(249,244,236,0.1);
+  }
+
+  .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 2px; }
+
+  .rating-text {
+    color: rgba(249,244,236,0.6);
+    font-size: 0.875rem;
+  }
+
+  .rating-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* MENU TICKER */
+  .menu-ticker {
+    background: var(--gold);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-track {
+    display: inline-block;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-track:hover { animation-play-state: paused; }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .ticker-item {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--burgundy-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0 2rem;
+  }
+
+  .ticker-dot {
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    background: var(--burgundy-mid);
+    border-radius: 50%;
+    vertical-align: middle;
+    margin: 0 0.5rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--burgundy-dark);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    max-width: 560px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .stat-card {
+    background: var(--cream-dark);
+    border-radius: 8px;
+    padding: 1.25rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  .about-image-block {
+    background: var(--burgundy);
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-image-block::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(200,145,58,0.12);
+    border-radius: 50%;
+  }
+
+  .open-sign {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .hours-list {
+    list-style: none;
+    text-align: left;
+    max-width: 260px;
+    margin: 0 auto;
+  }
+
+  .hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(249,244,236,0.08);
+    font-size: 0.9rem;
+  }
+
+  .hours-list .day { color: rgba(249,244,236,0.55); }
+  .hours-list .time { color: var(--gold-light); font-weight: 500; }
+
+  .hours-note {
+    margin-top: 1.25rem;
+    font-size: 0.8rem;
+    color: rgba(249,244,236,0.4);
+  }
+
+  /* MENU */
+  .menu-section { background: var(--burgundy-dark); }
+  .menu-section .section-title { color: var(--cream); }
+  .menu-section .section-label { color: var(--gold); }
+  .menu-section .section-body { color: rgba(249,244,236,0.55); }
+
+  .menu-categories {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+  }
+
+  .cat-btn {
+    background: transparent;
+    border: 1px solid rgba(200,145,58,0.35);
+    color: rgba(249,244,236,0.6);
+    padding: 0.5rem 1.25rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  .cat-btn.active, .cat-btn:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--burgundy-dark);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .menu-card {
+    background: rgba(249,244,236,0.05);
+    border: 1px solid rgba(249,244,236,0.08);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .menu-card:hover {
+    background: rgba(249,244,236,0.08);
+    border-color: rgba(200,145,58,0.3);
+  }
+
+  .menu-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.35rem;
+    font-weight: 700;
+  }
+
+  .menu-card-desc {
+    font-size: 0.85rem;
+    color: rgba(249,244,236,0.45);
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .menu-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .menu-card-price {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+  }
+
+  .menu-card-tag {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 2rem;
+    background: rgba(200,145,58,0.15);
+    color: var(--gold);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* SPECIALS */
+  .specials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .special-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--cream-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .special-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .special-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .special-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--burgundy);
+    margin-bottom: 0.5rem;
+  }
+
+  .special-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+
+  .special-day {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--cream-dark); }
+
+  .reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .reviews-summary {
+    text-align: right;
+  }
+
+  .reviews-big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--burgundy);
+    line-height: 1;
+  }
+
+  .reviews-meta {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+  }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .review-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .review-stars { color: var(--gold); margin-bottom: 0.75rem; font-size: 0.9rem; }
+
+  .review-text {
+    font-size: 0.925rem;
+    line-height: 1.65;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .review-author {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* LOCATION */
+  .location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--cream-dark);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+  }
+
+  .contact-value {
+    font-size: 0.975rem;
+    color: var(--charcoal);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  a.contact-value:hover { color: var(--burgundy); }
+
+  .map-placeholder {
+    background: var(--burgundy);
+    border-radius: 12px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  .map-address-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .map-link {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--burgundy-dark);
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .map-link:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--burgundy-dark);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.875rem;
+    color: rgba(249,244,236,0.4);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: rgba(249,244,236,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(249,244,236,0.25);
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(249,244,236,0.08);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid, .location-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-image-block { order: -1; }
+    .reviews-header { flex-direction: column; align-items: flex-start; }
+    .reviews-summary { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Sammy's</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location" class="nav-cta">Find Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Huntley's favorite neighborhood bar since day one</p>
+    <h1 class="hero-title">Sammy's<span>Bar & Grill</span></h1>
+    <p class="hero-subtitle">American food from morning to night. Great drinks, live music, and karaoke — all under one roof in Huntley, IL.</p>
+    <div class="hero-badges">
+      <span class="badge">Open till 2 AM</span>
+      <span class="badge">Breakfast · Lunch · Dinner</span>
+      <span class="badge">Happy Hour</span>
+      <span class="badge">Karaoke Nights</span>
+      <span class="badge">Live Music</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">View the Menu</a>
+      <a href="tel:8476699025" class="btn-outline">Call (847) 669-9025</a>
+    </div>
+    <div class="hero-rating">
+      <span class="rating-num">4.5</span>
+      <div>
+        <div class="stars">★★★★★</div>
+        <div class="rating-text">508 Google reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="menu-ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-item">Eggs Benedict</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Bloody Mary</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Hickory Burger</span><span class="ticker-dot"></span>
+    <span class="ticker-item">White Fish Fry</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Stuffed French Toast</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Cheese Curds</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Fried Shrimp &amp; Curly Fries</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Biscuits &amp; Gravy</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Corned Beef Hash Omelet</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Breakfast Burrito</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Pretzel</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Pizza Omelette</span><span class="ticker-dot"></span>
+    <!-- repeated for seamless loop -->
+    <span class="ticker-item">Eggs Benedict</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Bloody Mary</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Hickory Burger</span><span class="ticker-dot"></span>
+    <span class="ticker-item">White Fish Fry</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Stuffed French Toast</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Cheese Curds</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Fried Shrimp &amp; Curly Fries</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Biscuits &amp; Gravy</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Corned Beef Hash Omelet</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Breakfast Burrito</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Pretzel</span><span class="ticker-dot"></span>
+    <span class="ticker-item">Pizza Omelette</span><span class="ticker-dot"></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">Our story</p>
+        <h2 class="section-title">Where Huntley comes to eat, drink, and have a good time</h2>
+        <p class="section-body">Sammy's is a laid-back neighborhood bar and grill serving hearty American food from breakfast through last call. We're known for generous portions, honest prices, and a staff that actually remembers your name. Whether you're stopping in for a Bloody Mary at brunch, a Friday fish fry, or karaoke with the crew — there's always a seat for you here.</p>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">4.5★</div>
+            <div class="stat-label">Google Rating</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">508</div>
+            <div class="stat-label">Happy Customers</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">$10–20</div>
+            <div class="stat-label">Per Person</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">2 AM</div>
+            <div class="stat-label">Last Call</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-image-block">
+        <div class="open-sign">✦ Open Today ✦</div>
+        <ul class="hours-list">
+          <li><span class="day">Monday</span><span class="time">Open till 2 AM</span></li>
+          <li><span class="day">Tuesday</span><span class="time">Open till 2 AM</span></li>
+          <li><span class="day">Wednesday</span><span class="time">Open till 2 AM</span></li>
+          <li><span class="day">Thursday</span><span class="time">Open till 2 AM</span></li>
+          <li><span class="day">Friday</span><span class="time">Open till 2 AM</span></li>
+          <li><span class="day">Saturday</span><span class="time">Open till 2 AM</span></li>
+          <li><span class="day">Sunday</span><span class="time">Open till 2 AM</span></li>
+        </ul>
+        <p class="hours-note">No reservations needed — walk-ins always welcome</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="container">
+    <p class="section-label">What we're serving</p>
+    <h2 class="section-title">The Menu</h2>
+    <p class="section-body">Big portions, fair prices, made-to-order all day. From our famous breakfast spreads to burgers, fish fry, and late-night bites.</p>
+
+    <div class="menu-categories" role="navigation" aria-label="Menu categories">
+      <button class="cat-btn active" onclick="filterMenu('all', this)">All</button>
+      <button class="cat-btn" onclick="filterMenu('breakfast', this)">Breakfast</button>
+      <button class="cat-btn" onclick="filterMenu('mains', this)">Mains</button>
+      <button class="cat-btn" onclick="filterMenu('drinks', this)">Drinks</button>
+      <button class="cat-btn" onclick="filterMenu('apps', this)">Starters</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-card" data-cat="breakfast">
+        <div class="menu-card-name">Eggs Benedict</div>
+        <div class="menu-card-desc">English muffin, ham, 2 poached eggs, smothered in hollandaise. Served with hash browns.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">$7.45</span>
+          <span class="menu-card-tag">Fan Favorite</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="breakfast">
+        <div class="menu-card-name">Burgers Benedict</div>
+        <div class="menu-card-desc">English muffin, ½ lb. ground beef, scrambled eggs, hollandaise sauce. Hash browns on the side.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">$8.25</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="breakfast">
+        <div class="menu-card-name">Stuffed French Toast</div>
+        <div class="menu-card-desc">A decadent twist on a breakfast classic — thick cut and stuffed with the good stuff.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+          <span class="menu-card-tag">Popular</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="breakfast">
+        <div class="menu-card-name">Biscuits and Gravy</div>
+        <div class="menu-card-desc">Fluffy biscuits smothered in housemade sausage gravy. Pure comfort.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="breakfast">
+        <div class="menu-card-name">Country Steak N' Eggs</div>
+        <div class="menu-card-desc">½ lb. chopped steak topped with sausage gravy, served with 2 eggs.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">$8.45</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="breakfast">
+        <div class="menu-card-name">Breakfast Burrito</div>
+        <div class="menu-card-desc">A hearty hand-held breakfast — packed and satisfying.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+          <span class="menu-card-tag">Popular</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="mains">
+        <div class="menu-card-name">Hickory Burger</div>
+        <div class="menu-card-desc">A smoky, stacked burger that's earned its reputation among Huntley regulars.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+          <span class="menu-card-tag">Popular</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="mains">
+        <div class="menu-card-name">White Fish Fry with Tater Tots</div>
+        <div class="menu-card-desc">Crispy, golden white fish with housemade tater tots. A Friday institution.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+          <span class="menu-card-tag">Friday Special</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="mains">
+        <div class="menu-card-name">Fried Shrimp with Curly Fries</div>
+        <div class="menu-card-desc">Golden fried shrimp basket served with a heaping pile of curly fries.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="apps">
+        <div class="menu-card-name">Cheese Curds</div>
+        <div class="menu-card-desc">Deep-fried, gooey, golden. The perfect starter or snack at the bar.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+          <span class="menu-card-tag">Popular</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="apps">
+        <div class="menu-card-name">Pretzel</div>
+        <div class="menu-card-desc">Soft, warm, and made for sharing with a cold drink in hand.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="drinks">
+        <div class="menu-card-name">Bloody Mary</div>
+        <div class="menu-card-desc">Our signature brunch cocktail — bold, savory, and fully loaded. The real deal.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+          <span class="menu-card-tag">Fan Favorite</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="drinks">
+        <div class="menu-card-name">Budweiser</div>
+        <div class="menu-card-desc">Ice-cold and always on. The classic bar beer, done right.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+          <span class="menu-card-tag">Popular</span>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="breakfast">
+        <div class="menu-card-name">Pizza Omelette</div>
+        <div class="menu-card-desc">Sammy's signature mashup — all the flavors of a pizza in a fluffy omelette.</div>
+        <div class="menu-card-footer">
+          <span class="menu-card-price">Market</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top: 2.5rem;">
+      <a href="http://places.singleplatform.com" target="_blank" rel="noopener" class="btn-primary">See Full Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section id="specials">
+  <div class="container">
+    <p class="section-label">Don't miss out</p>
+    <h2 class="section-title">Weekly Specials & Events</h2>
+    <p class="section-body">Something's always happening at Sammy's. Come for the food, stay for the fun.</p>
+
+    <div class="specials-grid">
+      <div class="special-card">
+        <div class="special-icon">🎤</div>
+        <div class="special-title">Karaoke Night</div>
+        <div class="special-desc">Grab the mic and show Huntley what you've got. Whether you're a star or a shower singer — all are welcome. Crowd goes wild every time.</div>
+        <div class="special-day">Weekly — ask about schedule</div>
+      </div>
+      <div class="special-card">
+        <div class="special-icon">🎵</div>
+        <div class="special-title">Live Music</div>
+        <div class="special-desc">Local artists and touring acts take the stage. Great cocktails, cold beer, and a crowd that knows how to have a good time. Check in for upcoming shows.</div>
+        <div class="special-day">Select nights — follow us for updates</div>
+      </div>
+      <div class="special-card">
+        <div class="special-icon">🍺</div>
+        <div class="special-title">Happy Hour</div>
+        <div class="special-desc">The best deal in town. Great cocktails, cold drafts, and crowd-favorite appetizers at happy hour prices. Perfect for unwinding after work.</div>
+        <div class="special-day">Ask your server for today's specials</div>
+      </div>
+      <div class="special-card">
+        <div class="special-icon">🐟</div>
+        <div class="special-title">Friday Fish Fry</div>
+        <div class="special-desc">A Huntley tradition. Our white fish fry with tater tots has a loyal following for a reason. Show up early — it goes fast.</div>
+        <div class="special-day">Every Friday</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="container">
+    <div class="reviews-header">
+      <div>
+        <p class="section-label">What people are saying</p>
+        <h2 class="section-title">Guest Reviews</h2>
+      </div>
+      <div class="reviews-summary">
+        <div class="reviews-big-num">4.5</div>
+        <div class="stars" style="color: var(--gold);">★★★★★</div>
+        <div class="reviews-meta">508 reviews on Google</div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great price, tasty food, good service and wonderful place — everything you want from a neighborhood bar and grill."</p>
+        <div class="review-author">Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Super friendly staff, great soup and sandwiches! One of those places you can just come back to again and again."</p>
+        <div class="review-author">Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Great place for breakfast, and Friday fish fries. Friendly place, good food and great service with a smile."</p>
+        <div class="review-author">Howard Sharp · Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Enjoyed the food, friendly service and listening to the live music. Great atmosphere in Huntley!"</p>
+        <div class="review-author">Margaret Figueroa · Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Nice little spot for a bite to eat. Portions and food were good, service and atmosphere was wonderful as well."</p>
+        <div class="review-author">Edward Lubomski · Google</div>
+      </div>
+      <div class="review-card" style="background: var(--burgundy); border-color: transparent; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 1rem;">
+        <div class="stars" style="font-size: 1.5rem; color: var(--gold);">★★★★★</div>
+        <p style="color: rgba(249,244,236,0.75); font-size: 0.9rem; line-height: 1.6; font-style: italic;">"Summarized by Google AI: Diners love the hearty food, generous portions, and reasonable prices — especially breakfast, burgers, and gyros. Guests highlight the friendly, attentive staff and welcoming atmosphere."</p>
+        <a href="https://www.google.com/search?q=Sammy%27s+Bar+and+Grill+Huntley+IL" target="_blank" rel="noopener" class="btn-primary" style="font-size: 0.85rem; padding: 0.6rem 1.25rem;">Leave a Review</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="container">
+    <div class="location-grid">
+      <div>
+        <p class="section-label">Come visit us</p>
+        <h2 class="section-title">Find Sammy's in Huntley</h2>
+        <p class="section-body" style="margin-bottom: 2rem;">Right on IL-47 — easy to find, hard to leave. No reservations needed, just walk in and grab a seat.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <a href="https://www.google.com/maps/search/11012+IL-47+Huntley+IL+60142" target="_blank" class="contact-value">11012 IL-47, Huntley, IL 60142</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <a href="tel:8476699025" class="contact-value">(847) 669-9025</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕑</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <span class="contact-value">Open daily · Closes at 2 AM</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">💳</div>
+          <div>
+            <div class="contact-label">Details</div>
+            <span class="contact-value">$10–20 per person · Casual · Walk-ins welcome</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-placeholder">
+        <div class="map-address-big">11012 IL-47<br>Huntley, IL 60142</div>
+        <p style="color: rgba(249,244,236,0.5); font-size: 0.875rem;">Right on Route 47 in Huntley — plenty of parking</p>
+        <a href="https://www.google.com/maps/search/11012+IL-47+Huntley+IL+60142" target="_blank" rel="noopener" class="map-link">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Sammy's Bar & Grill</div>
+  <p class="footer-tagline">11012 IL-47, Huntley, IL · (847) 669-9025 · Open daily till 2 AM</p>
+  <ul class="footer-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specials">Specials</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="tel:8476699025">Call Us</a></li>
+    <li><a href="https://www.google.com/maps/search/11012+IL-47+Huntley+IL+60142" target="_blank" rel="noopener">Directions</a></li>
+  </ul>
+  <p class="footer-copy">&copy; 2025 Sammy's Bar & Grill · Huntley, Illinois</p>
+</footer>
+
+<script>
+function filterMenu(cat, btn) {
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
